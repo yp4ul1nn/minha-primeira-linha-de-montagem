@@ -1,0 +1,30 @@
+# Nome da nossa fábrica automatizada
+name: Minha Primeira Linha de Montagem
+
+# Define QUANDO a fábrica deve começar a funcionar
+on:
+  # Sempre que alguém enviar peças novas (push) para o repositório
+  push:
+    # A fabrica só funciona se o envio acontecer na linha principal de produção (branch main)
+    branches: [ main ]
+
+# Área onde ficam as estações de trabalho na fabrica
+jobs:
+  # Nome da estão principal de linha de montagem
+  build-e-test:
+    # Define qual máquina/robô será usado na fábrica
+    runs-on: ubuntu-latest
+
+    # Lista de tarefas que os robôs executarão
+    steps:
+      # Primeira tarefa:
+      - name: 1. Pegar o chassi do carro (codígo fonte)
+        uses: actions/checkout@v4
+
+      # Segunda tarefa:
+      - name: 2. Estação de Build (Montagem)
+        run: echo "Montando o projeto..."
+
+      # Terceira Tarefa:
+      - name: 3. Estação de Teste (Controle de Qualidade)
+        run: echo "Rodando os testes automatizados... Verificando se a porta abre e fecha!"
